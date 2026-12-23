@@ -9,52 +9,41 @@
   <body>
     <div id="lobby" class="overlay">
       <div class="card">
-        <div class="eyebrow">3D COLOSSEUM · PURE SKILL</div>
+        <div class="lobby-top"><div class="eyebrow">3D COLOSSEUM · PURE SKILL</div><div id="goldBadge" class="gold-badge">💰 200G</div></div>
         <h1>철의 투기장</h1>
         <p class="sub">직업 없이 오로지 회피 · 패링 · 타이밍으로 붙는<br />1:1 실시간 3D 결투</p>
+        <div id="gearSummary" class="gear-summary">장착: 철제 장검 · 사슬갑옷 · 원목 방패</div>
         <input id="nameInput" type="text" maxlength="12" placeholder="닉네임 (예: 검객)" />
         <div class="btn-stack">
           <button id="btnBot" class="btn primary">AI 훈련병과 바로 대결</button>
           <button id="btnQuick" class="btn accent">빠른 매칭 (1:1 PvP)</button>
-          <button id="btnCreate" class="btn">친구 초대 방 만들기</button>
+          <div class="two-col"><button id="btnShop" class="btn shop">⚒ 대장간 상점</button><button id="btnCreate" class="btn">친구 방 만들기</button></div>
         </div>
-        <div class="join-row">
-          <input id="codeInput" type="text" maxlength="4" placeholder="방 코드 4자리" />
-          <button id="btnJoin" class="btn small">입장</button>
-        </div>
+        <div class="join-row"><input id="codeInput" type="text" maxlength="4" placeholder="방 코드 4자리" /><button id="btnJoin" class="btn small">입장</button></div>
         <p id="lobbyMsg" class="msg"></p>
-        <div class="hint">
-          <span><b>PC</b> WASD/방향키 이동 · 좌클릭/J 약공격 · 우클릭/K 강공격 · Space 회피 · L/E 패링</span>
-          <span><b>모바일</b> 왼쪽 메탈 조이스틱(이동 방향 회전) · 오른쪽 전투 버튼</span>
-        </div>
-      </div>
-    </div>
-    <div id="gameWrap" class="hidden">
-      <div class="hud-top">
-        <div class="fighter-hud left">
-          <div class="meta"><span id="p1Name">P1</span><span id="p1Wins" class="pips"></span></div>
-          <div class="bar hp"><div id="p1Hp" class="fill"></div></div>
-          <div class="bar stm"><div id="p1Stm" class="fill"></div></div>
-        </div>
-        <div class="center-hud"><div id="roomTag" class="room-tag">----</div><div id="roundTag" class="round-tag">R1</div></div>
-        <div class="fighter-hud right">
-          <div class="meta"><span id="p2Wins" class="pips"></span><span id="p2Name">P2</span></div>
-          <div class="bar hp"><div id="p2Hp" class="fill"></div></div>
-          <div class="bar stm"><div id="p2Stm" class="fill"></div></div>
-        </div>
-      </div>
-      <button id="btnLeave" class="leave-btn">나가기</button>
-      <div id="banner" class="banner hidden"></div>
-      <div id="arena3d" class="arena3d"></div>
-      <div id="touchControls" class="touch-controls">
-        <div id="joyBase" class="joy-base"><div class="joy-ring"></div><div class="joy-arrows"></div><div id="joyKnob" class="joy-knob"></div></div>
-        <div class="action-pad">
-          <button data-act="parry" class="act-btn parry"><span class="ico">🛡</span><span class="lbl">패링</span></button>
-          <button data-act="heavy" class="act-btn heavy"><span class="ico">⚔</span><span class="lbl">강공격</span></button>
-          <button data-act="dodge" class="act-btn dodge"><span class="ico">💨</span><span class="lbl">회피</span></button>
-          <button data-act="light" class="act-btn light"><span class="ico">🗡</span><span class="lbl">약공격</span></button>
-          </div></div></div>
-          <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-          <script src="/socket.io/socket.io.js"></script>
-          <script src="/game.js"></script>
-          </body></html>
+        <div class="hint"><span><b>PC</b> WASD/방향키 · 좌클릭/J 약 · 우클릭/K 강 · Space 회피 · L/E 패링</span><span><b>모바일</b> 왼쪽 조이스틱(이동 방향 회전) · 오른쪽 전투 버튼</span></div>
+        </div></div>
+        <div id="shopModal" class="overlay hidden">
+          <div class="card shop-card">
+            <div class="lobby-top"><h2 style="margin:0;color:#fef3c7;font-size:20px;">⚒ 대장간 상점</h2><div id="shopGold" class="gold-badge">💰 200G</div></div>
+            <div class="shop-tabs"><button class="s-tab on" data-cat="weapons">무기</button><button class="s-tab" data-cat="armors">갑옷</button><button class="s-tab" data-cat="shields">방패</button></div>
+            <div id="shopList" class="shop-list"></div>
+            <button id="btnCloseShop" class="btn" style="width:100%;margin-top:12px;">닫기</button>
+            </div></div>
+            <div id="gameWrap" class="hidden">
+              <div class="hud-top">
+                <div class="fighter-hud left"><div class="meta"><span id="p1Name">P1</span><span id="p1Wins" class="pips"></span></div><div class="bar hp"><div id="p1Hp" class="fill"></div></div><div class="bar stm"><div id="p1Stm" class="fill"></div></div></div>
+                <div class="center-hud"><div id="roomTag" class="room-tag">----</div><div id="roundTag" class="round-tag">R1</div></div>
+                <div class="fighter-hud right"><div class="meta"><span id="p2Wins" class="pips"></span><span id="p2Name">P2</span></div><div class="bar hp"><div id="p2Hp" class="fill"></div></div><div class="bar stm"><div id="p2Stm" class="fill"></div></div></div>
+              </div>
+              <button id="btnLeave" class="leave-btn">나가기</button><div id="banner" class="banner hidden"></div><div id="arena3d" class="arena3d"></div>
+              <div id="touchControls" class="touch-controls">
+                <div id="joyBase" class="joy-base"><div class="joy-ring"></div><div class="joy-arrows"></div><div id="joyKnob" class="joy-knob"></div></div>
+                <div class="action-pad">
+                  <button data-act="parry" class="act-btn parry"><span class="ico">🛡</span><span class="lbl">패링</span></button>
+                  <button data-act="heavy" class="act-btn heavy"><span class="ico">⚔</span><span class="lbl">강공격</span></button>
+                  <button data-act="dodge" class="act-btn dodge"><span class="ico">💨</span><span class="lbl">회피</span></button>
+                  <button data-act="light" class="act-btn light"><span class="ico">🗡</span><span class="lbl">약공격</span></button>
+                  </div></div></div>
+                  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script><script src="/socket.io/socket.io.js"></script><script src="/game.js"></script>
+                  </body></html>
