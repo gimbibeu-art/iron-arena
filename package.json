@@ -1,0 +1,16 @@
+{
+  "name": "arena-duel",
+  "version": "0.1.0",
+  "description": "Classless pure-skill 1v1 real-time web arena duel server (Socket.IO, server-authoritative 60Hz)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
