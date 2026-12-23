@@ -2,16 +2,16 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-    <title>철의 투기장 · Iron Arena</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+    <title>철의 투기장 · Iron Arena 3D</title>
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <div id="lobby" class="overlay">
       <div class="card">
-        <div class="eyebrow">NO CLASS · PURE SKILL</div>
+        <div class="eyebrow">3D COLOSSEUM · PURE SKILL</div>
         <h1>철의 투기장</h1>
-        <p class="sub">직업 없이 오로지 회피 · 패링 · 타이밍으로 붙는 1:1 실시간 결투</p>
+        <p class="sub">직업 없이 오로지 회피 · 패링 · 타이밍으로 붙는<br />1:1 실시간 3D 결투</p>
         <input id="nameInput" type="text" maxlength="12" placeholder="닉네임 (예: 검객)" />
         <div class="btn-stack">
           <button id="btnBot" class="btn primary">AI 훈련병과 바로 대결</button>
@@ -24,12 +24,11 @@
         </div>
         <p id="lobbyMsg" class="msg"></p>
         <div class="hint">
-          <span><b>PC</b> WASD/방향키 · 좌클릭/J 약공격 · 우클릭/K 강공격 · Space 회피 · L/E 패링</span>
-          <span><b>모바일</b> 왼쪽 조이스틱 이동 · 오른쪽 버튼 전투</span>
+          <span><b>PC</b> WASD/방향키 이동 · 좌클릭/J 약공격 · 우클릭/K 강공격 · Space 회피 · L/E 패링</span>
+          <span><b>모바일</b> 왼쪽 메탈 조이스틱(이동 방향 회전) · 오른쪽 전투 버튼</span>
         </div>
       </div>
     </div>
-
     <div id="gameWrap" class="hidden">
       <div class="hud-top">
         <div class="fighter-hud left">
@@ -37,35 +36,25 @@
           <div class="bar hp"><div id="p1Hp" class="fill"></div></div>
           <div class="bar stm"><div id="p1Stm" class="fill"></div></div>
         </div>
-        <div class="center-hud">
-          <div id="roomTag" class="room-tag">----</div>
-          <div id="roundTag" class="round-tag">R1</div>
-        </div>
+        <div class="center-hud"><div id="roomTag" class="room-tag">----</div><div id="roundTag" class="round-tag">R1</div></div>
         <div class="fighter-hud right">
           <div class="meta"><span id="p2Wins" class="pips"></span><span id="p2Name">P2</span></div>
           <div class="bar hp"><div id="p2Hp" class="fill"></div></div>
           <div class="bar stm"><div id="p2Stm" class="fill"></div></div>
         </div>
       </div>
-
       <button id="btnLeave" class="leave-btn">나가기</button>
       <div id="banner" class="banner hidden"></div>
-      <canvas id="arena"></canvas>
-
+      <div id="arena3d" class="arena3d"></div>
       <div id="touchControls" class="touch-controls">
-        <div id="joyBase" class="joy-base">
-          <div id="joyKnob" class="joy-knob"></div>
-        </div>
+        <div id="joyBase" class="joy-base"><div class="joy-ring"></div><div class="joy-arrows"></div><div id="joyKnob" class="joy-knob"></div></div>
         <div class="action-pad">
-          <button data-act="parry" class="act-btn parry">패링</button>
-          <button data-act="heavy" class="act-btn heavy">강공격</button>
-          <button data-act="dodge" class="act-btn dodge">회피</button>
-          <button data-act="light" class="act-btn light">약공격</button>
-        </div>
-      </div>
-    </div>
-
-    <script src="/socket.io/socket.io.js"></script>
-    <script src="/game.js"></script>
-  </body>
-</html>
+          <button data-act="parry" class="act-btn parry"><span class="ico">🛡</span><span class="lbl">패링</span></button>
+          <button data-act="heavy" class="act-btn heavy"><span class="ico">⚔</span><span class="lbl">강공격</span></button>
+          <button data-act="dodge" class="act-btn dodge"><span class="ico">💨</span><span class="lbl">회피</span></button>
+          <button data-act="light" class="act-btn light"><span class="ico">🗡</span><span class="lbl">약공격</span></button>
+          </div></div></div>
+          <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+          <script src="/socket.io/socket.io.js"></script>
+          <script src="/game.js"></script>
+          </body></html>
