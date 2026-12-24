@@ -5,7 +5,7 @@
     <div id="heroSelect" class="hero-select"><button type="button" data-hero="knight" class="hero-btn on">⚔️ 기사<small>고데미지·느림</small></button><button type="button" data-hero="ninja" class="hero-btn">🥷 닌자<small>초고속·경량</small></button><button type="button" data-hero="guardian" class="hero-btn">🛡️ 수호자<small>패링·고체력</small></button></div>
     <div id="gearSummary" class="gear-summary">외형: 🗡 철제 장검 · 🛡 사슬갑옷 · ⚜ 원목 방패</div>
     <input id="nameInput" type="text" maxlength="12" placeholder="닉네임 (예: 검객)" />
-    <div class="btn-stack"><button id="btnBot" class="btn primary">AI 훈련병과 바로 대결</button><button id="btnQuick" class="btn accent">빠른 매칭 (1:1 PvP)</button><div class="two-col"><button id="btnShop" class="btn shop">⚒ 외형 상점</button><button id="btnCreate" class="btn">친구 방 만들기</button></div></div>
+    <div class="btn-stack"><button id="btnBot" class="btn primary">AI 훈련병과 바로 대결</button><button id="btnRaid" class="btn accent">🐉 보스 레이드 (솔로)</button><button id="btnQuick" class="btn accent">빠른 매칭 (1:1 PvP)</button><div class="two-col"><button id="btnShop" class="btn shop">⚒ 외형 상점</button><button id="btnCreate" class="btn">친구 방 만들기</button></div></div>
     <div class="join-row"><input id="codeInput" type="text" maxlength="4" placeholder="방 코드 4자리" /><button id="btnJoin" class="btn small">입장</button></div>
     <p id="lobbyMsg" class="msg"></p><div class="hint"><span><b>PC</b> WASD/방향키 · 좌/J 약 · 우/K 강 · Space 회피 · L/E 패링</span><span><b>모바일</b> 왼쪽 조이스틱 · 오른쪽 버튼</span></div>
     </div></div>
@@ -15,4 +15,4 @@
       <button id="btnLeave" class="leave-btn">나가기</button><div id="banner" class="banner hidden"></div><div id="arena3d" class="arena3d"></div>
       <div id="touchControls" class="touch-controls"><div id="joyBase" class="joy-base"><div class="joy-ring"></div><div class="joy-arrows"></div><div id="joyKnob" class="joy-knob"></div></div><div class="action-pad"><button data-act="parry" class="act-btn parry"><span class="ico">🛡</span><span class="lbl">패링</span></button><button data-act="heavy" class="act-btn heavy"><span class="ico">⚔</span><span class="lbl">강공격</span></button><button data-act="dodge" class="act-btn dodge"><span class="ico">💨</span><span class="lbl">회피</span></button><button data-act="light" class="act-btn light"><span class="ico">🗡</span><span class="lbl">약공격</span></button></div></div>
     </div>
-    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script><script src="/socket.io/socket.io.js"></script><script src="/game.js"></script></body></html>
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script><script src="/socket.io/socket.io.js"></script><script src="/game.js"></script><script src="/raid.js"></script></body></html>
