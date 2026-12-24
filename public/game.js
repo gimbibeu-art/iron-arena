@@ -38,9 +38,9 @@
     function showBanner(t,d=1.1){bannerTimer=d;bannerEl.textContent=t;bannerEl.classList.remove("hidden");}
     const S=.042,arenaR=380*S,scene=new THREE.Scene();scene.background=new THREE.Color(0x282019);scene.fog=new THREE.FogExp2(0x282019,.011);
     const IS_MOBILE=window.matchMedia("(pointer: coarse)").matches||/Android|iPhone|iPad/i.test(navigator.userAgent);
-    const MAX_PIXEL_RATIO=IS_MOBILE?1:1.5;
-    const camera=new THREE.PerspectiveCamera(44,window.innerWidth/window.innerHeight,.1,180),renderer=new THREE.WebGLRenderer({antialias:!IS_MOBILE,powerPreference:"high-performance"});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,MAX_PIXEL_RATIO));renderer.setSize(window.innerWidth,window.innerHeight);renderer.shadowMap.enabled=false;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.24;mountEl.appendChild(renderer.domElement);
+    const MAX_PIXEL_RATIO=IS_MOBILE?.32:.15;
+    const camera=new THREE.PerspectiveCamera(44,window.innerWidth/window.innerHeight,.1,180),renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:"high-performance"});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,MAX_PIXEL_RATIO));renderer.setSize(window.innerWidth,window.innerHeight);renderer.shadowMap.enabled=false;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.24;renderer.domElement.style.imageRendering="pixelated";mountEl.appendChild(renderer.domElement);
     scene.add(new THREE.HemisphereLight(0xfff1d6,0x4a3b2c,1.35));const sun=new THREE.DirectionalLight(0xffe8c2,1.95);sun.position.set(16,26,14);sun.castShadow=false;scene.add(sun);
     const floorTex=(()=>{const c=document.createElement("canvas");c.width=512;c.height=512;const g=c.getContext("2d"),rg=g.createRadialGradient(256,256,20,256,256,256);rg.addColorStop(0,"#b89f7c");rg.addColorStop(.65,"#8c7455");rg.addColorStop(1,"#5a4935");g.fillStyle=rg;g.fillRect(0,0,512,512);g.strokeStyle="rgba(255,240,200,.24)";g.lineWidth=3;[95,165,228].forEach((r)=>{g.beginPath();g.arc(256,256,r,0,6.283);g.stroke();});for(let i=0;i<16;i++){const a=i/16*6.283;g.beginPath();g.moveTo(256+Math.cos(a)*95,256+Math.sin(a)*95);g.lineTo(256+Math.cos(a)*256,256+Math.sin(a)*256);g.strokeStyle="rgba(0,0,0,.12)";g.stroke();}return new THREE.CanvasTexture(c);})();
     const af=new THREE.Mesh(new THREE.CylinderGeometry(arenaR,arenaR+.6,.8,64),new THREE.MeshLambertMaterial({map:floorTex}));af.position.y=-.4;scene.add(af);
