@@ -72,3 +72,15 @@ input:focus { border-color:#fbbf24; }
 .act-btn.heavy { right:84px; bottom:64px; background:radial-gradient(circle at 32% 28%,#fca5a5,#dc2626 55%,#7f1d1d); border-color:#fee2e2; }
 .act-btn.dodge { right:88px; bottom:-2px; width:64px; height:64px; background:radial-gradient(circle at 32% 28%,#93c5fd,#2563eb 55%,#1e3a8a); border-color:#dbeafe; }
 .act-btn.parry { right:6px; bottom:92px; width:66px; height:66px; background:radial-gradient(circle at 32% 28%,#fef08a,#d97706 55%,#78350f); border-color:#fef3c7; }
+
+/* v7-polish */
+.btn.raid{background:linear-gradient(180deg,#ea580c,#9a3412);border-color:rgba(253,186,116,.65);color:#fff7ed;box-shadow:0 6px 18px rgba(234,88,12,.32);}
+.shop-card{max-height:86vh;overflow-y:auto;padding:20px 16px;}
+.shop-title{font-size:24px;line-height:1.15;}
+.shop-note{font-size:11px;color:#fde68a;background:rgba(120,53,15,.28);border:1px solid rgba(251,191,36,.28);border-radius:10px;padding:6px 10px;margin:8px 0 10px;}
+.shop-item{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;}
+.si-name{font-size:13px;font-weight:800;color:#fef3c7;}
+.si-desc{font-size:11px;color:#cbbba0;margin-top:2px;line-height:1.3;}
+.si-btn:disabled{opacity:.52;cursor:not-allowed;}
+.hero-select .hero-btn{transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease;}
+.hero-select .hero-btn:active{transform:scale(.97);}
