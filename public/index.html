@@ -1,8 +1,21 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" /><title>철의 투기장 · Iron Arena 3D</title><link rel="stylesheet" href="/style.css" /></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" /><title>철의 투기장 · Iron Arena 3D</title>
+    <meta name="description" content="HP·기본 스탯 100% 동일한 무기 스타일(대검·쌍도·방패도끼)로 겨루는 100% 실력 1:1 실시간 PvP 투기장 + 솔로 보스 레이드" />
+    <meta name="theme-color" content="#1b1612" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="철의 투기장" />
+    <meta name="application-name" content="철의 투기장" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="/icons/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="stylesheet" href="/style.css" /></head><body>
   <div id="lobby" class="overlay"><div class="card">
     <div class="lobby-top"><div class="eyebrow">3D ARENA · PVP & RAID</div><div id="goldBadge" class="gold-badge">💰 200G</div></div>
-    <h1>철의 투기장</h1><p class="sub">PvP는 순수 실력(외형만) · 레이드는 직업 장비와 보스 드롭 적용</p>
-    <div id="heroSelect" class="hero-select"><button type="button" data-hero="knight" class="hero-btn on">⚔️ 기사<small>고데미지·느림</small></button><button type="button" data-hero="ninja" class="hero-btn">🥷 닌자<small>초고속·경량</small></button><button type="button" data-hero="guardian" class="hero-btn">🛡️ 수호자<small>패링·고체력</small></button></div>
+    <h1>철의 투기장</h1><p class="sub">PvP는 100% 실력 — 무기 스타일 3종 스탯 완전 동일 · 레이드는 장비·레벨 성장 적용</p>
+    <div class="style-head">🗡 무기 스타일 <span>HP·기본 스탯·이동속도·패링 판정 100% 동일 · 리치·공격속도·모션만 차이</span></div>
+    <div id="heroSelect" class="hero-select"><button type="button" data-hero="knight" class="hero-btn on">⚔️ 대검 스타일<small>긴 리치 · 느린 공격</small></button><button type="button" data-hero="ninja" class="hero-btn">🗡️ 쌍도 스타일<small>짧은 리치 · 빠른 공격</small></button><button type="button" data-hero="guardian" class="hero-btn">🪓 방패도끼 스타일<small>중간 리치 · 균형</small></button></div>
+    <div id="styleInfo" class="style-info"></div>
     <div id="gearSummary" class="gear-summary">외형: 🗡 철제 장검 · 🛡 사슬갑옷 · ⚜ 원목 방패</div>
     <div id="raidPanel" class="raid-panel hidden"></div>
     <div class="save-row"><button id="btnSave" class="btn mini">💾 저장</button><button id="btnLoad" class="btn mini">📂 불러오기</button><button id="btnBackup" class="btn mini">🔗 백업</button></div>

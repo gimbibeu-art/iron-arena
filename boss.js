@@ -8,7 +8,7 @@ module.exports=function({DT,ARENA_RADIUS,PLAYER_RADIUS,createFighter,io,BOSS_DRO
   };
   const norm=(a)=>{while(a>Math.PI)a-=6.283185;while(a<-Math.PI)a+=6.283185;return a;};
   const emit=(room,e)=>io.to(room.code).emit('fx',e);
-  const create=(code)=>{const b=createFighter('BOSS_'+code,'강철 거수',155,Math.PI,'#f97316',true,{},'knight');b.isBoss=true;return b;};
+  const create=(code)=>{const b=createFighter('BOSS_'+code,'강철 거수',155,Math.PI,'#f97316',true,{},'knight','raid');b.isBoss=true;return b;};
   const reset=(b)=>{b.maxHp=MAXHP;b.hp=MAXHP;b.stamina=100;b.ai={mode:'idle',t:1.2,pat:null,parries:0,phase:1,hit:false,last:null};};
   function damagePlayer(room,b,p,dmg){
     const rb=getRaidBonus?getRaidBonus(room,p):null;

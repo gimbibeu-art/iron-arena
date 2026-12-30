@@ -86,6 +86,14 @@ input:focus { border-color:#fbbf24; }
 .hero-select .hero-btn:active{transform:scale(.97);}
 
 
+/* === PR #3: 무기 스타일(PvP 100% 실력) 표기 === */
+.style-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px;font-size:12px;font-weight:900;color:#fde68a;margin:2px 0 6px;text-align:left;}
+.style-head span{font-size:10px;font-weight:600;color:#a89f91;}
+.hero-select .hero-btn{font-size:12px;line-height:1.2;word-break:keep-all;}
+.style-info{font-size:10.5px;line-height:1.45;color:#cbbba0;background:rgba(12,10,8,.62);border:1px solid rgba(251,191,36,.22);border-radius:10px;padding:6px 10px;margin:0 0 10px;text-align:left;}
+.style-info b{color:#fef3c7;font-size:11px;}
+.style-info span{color:#93c5fd;}
+
 /* 가로 화면: 첫 화면과 상점을 위아래로 스크롤 */
 .overlay{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;align-items:flex-start;}
 .overlay>.card{margin:auto;}
