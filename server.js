@@ -28,6 +28,9 @@ function getRaidBonus(room,f){if(!room||room.mode!=='raid'||f.isBoss)return{hp:0
 const LIGHT_PARRY_STUN=0.90, HEAVY_PARRY_STUN=0.60, OOS_KNOCKDOWN_STUN=1.35, FEINT_WINDOW=0.18, FEINT_STAMINA=10;
 const ATTACK_DATA={ light1:{kind:'light',combo:1,stamina:18,windup:.11,active:.11,recovery:.24,comboWindow:.36,range:78,arc:1.85,damage:9,knockback:180,lunge:250,stun:.16,hitstop:.045}, light2:{kind:'light',combo:2,stamina:24,windup:.11,active:.11,recovery:.27,comboWindow:.36,range:82,arc:1.95,damage:11,knockback:220,lunge:270,stun:.18,hitstop:.05}, light3:{kind:'light',combo:3,stamina:32,windup:.16,active:.13,recovery:.42,comboWindow:0,range:90,arc:2.15,damage:14,knockback:380,lunge:340,stun:.28,hitstop:.075}, heavy:{kind:'heavy',combo:0,stamina:28,windup:.36,active:.15,recovery:.36,comboWindow:0,range:108,arc:2.55,damage:30,knockback:540,lunge:430,stun:.46,hitstop:.11} };
 const DODGE_CFG={stamina:24,duration:.29,iframes:.24,speed:590,cooldown:.12}, PARRY_CFG={stamina:16,active:.22,duration:.44,stunInflicted:.9,staminaReward:38,hitstop:.13};
+// PR #4: 이동 감속·조향 (밸런스 수치 아님 — 손맛 조율용)
+// 손을 뗀 입력(len<0.08)은 빠르게 착지(0.52), 이동 중 가속(0.32)은 기존 그대로. 공격 중에는 제한된 속도로만 미세 조향.
+const IDLE_MOVE_ACCEL=0.32, IDLE_STOP_ACCEL=0.52, IDLE_RELEASE_DEADZONE=0.08, ATTACK_STEER_RATE=1.1;
 // ---- PR #3: PvP 100% 실력 '무기 스타일' ----
 // 기존 hero 키(knight/ninja/guardian)는 호환용으로 그대로 두고 UI 표기만 무기 스타일로 노출
 const STYLE_NAMES={knight:'대검 스타일',ninja:'쌍도 스타일',guardian:'방패도끼 스타일'};
@@ -83,6 +86,7 @@ function stepFighter(room,f){
         if(f.state==='attack'){
                   const atk=ATTACK_DATA[f.attackKey];
                   if(atk){const tm=atkTiming(hc,atk),wu=tm.windup,ac=tm.active;
+                                if(f.input.aim!==null&&Number.isFinite(f.input.aim)&&f.stateElapsed<=wu+ac){const maxTurn=ATTACK_STEER_RATE*DT;f.angle+=clamp(normAngle(f.input.aim-f.angle),-maxTurn,maxTurn);}
                                 if(f.stateElapsed>=wu&&f.stateElapsed<=wu+ac&&!f.attackHit){
                                               if(atk.kind==='heavy'&&Math.hypot(f.vx,f.vy)<120){f.vx=Math.cos(f.angle)*atk.lunge;f.vy=Math.sin(f.angle)*atk.lunge;}
                                               const t=room.fighters.find((o)=>o.id!==f.id&&o.state!=='dead');
@@ -91,7 +95,7 @@ function stepFighter(room,f){
                 }else if(f.state==='dodge'){f.stateTimer-=DT;f.vx*=.94;f.vy*=.94;if(f.stateTimer<=0){f.state='idle';if(f.queuedAction){const q=f.queuedAction;f.queuedAction=null;triggerAction(room,f,q);}}}
         else if(f.state==='parry'){f.stateTimer-=DT;f.parryActive=f.stateElapsed<=hc.parryActive+rb.parryActive;f.vx*=.82;f.vy*=.82;if(f.stateTimer<=0){f.parryActive=false;f.state='idle';if(f.queuedAction){const q=f.queuedAction;f.queuedAction=null;triggerAction(room,f,q);}}}
         else if(f.state==='stun'){f.stateTimer-=DT;f.vx*=.86;f.vy*=.86;if(f.stateTimer<=0)f.state='idle';}
-        else if(f.state==='idle'){let mx=f.input.mx,my=f.input.my,len=Math.hypot(mx,my);if(len>1){mx/=len;my/=len;}const spd=(f.exhausted?hc.speed*.72:hc.speed)*(rb.spdMult||1);f.vx+=(mx*spd-f.vx)*.32;f.vy+=(my*spd-f.vy)*.32;if(f.input.aim!==null&&Number.isFinite(f.input.aim))f.angle=f.input.aim;else if(len>.15)f.angle=Math.atan2(my,mx);}
+        else if(f.state==='idle'){let mx=f.input.mx,my=f.input.my,len=Math.hypot(mx,my);if(len>1){mx/=len;my/=len;}const spd=(f.exhausted?hc.speed*.72:hc.speed)*(rb.spdMult||1);const release=len<IDLE_RELEASE_DEADZONE;if(release){mx=0;my=0;}const acc=release?IDLE_STOP_ACCEL:IDLE_MOVE_ACCEL;f.vx+=(mx*spd-f.vx)*acc;f.vy+=(my*spd-f.vy)*acc;if(f.input.aim!==null&&Number.isFinite(f.input.aim))f.angle=f.input.aim;else if(len>.15)f.angle=Math.atan2(my,mx);}
         else{f.vx*=.88;f.vy*=.88;}
         f.x+=f.vx*DT;f.y+=f.vy*DT;const d=Math.hypot(f.x,f.y),maxR=ARENA_RADIUS-PLAYER_RADIUS;if(d>maxR){f.x=(f.x/d)*maxR;f.y=(f.y/d)*maxR;f.vx*=.3;f.vy*=.3;}
 }
