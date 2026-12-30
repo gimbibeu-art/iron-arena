@@ -25,6 +25,32 @@
   const std = (color, metalness = 0.6, roughness = 0.4, emissive = 0) => new THREE.MeshStandardMaterial({ color, metalness, roughness, emissive });
   const put = (parent, geom, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geom, mat); m.position.set(x, y, z); parent.add(m); return m; };
 
+  // ---------- 가짜 환경 반사맵(PMREM): 검·방패·갑옷 metalness가 실제로 번쩍임 ----------
+  if (IA.renderer && THREE.PMREMGenerator) {
+    try {
+      const pmrem = new THREE.PMREMGenerator(IA.renderer);
+      pmrem.compileEquirectangularShader();
+      const envSrc = canvasTex(64, (g, n) => {
+        const gr = g.createLinearGradient(0, 0, 0, n);
+        gr.addColorStop(0, "#3b2438"); gr.addColorStop(0.4, "#7a3d20"); gr.addColorStop(0.58, "#e2894a");
+        gr.addColorStop(0.64, "#f7c97e"); gr.addColorStop(0.72, "#8c5a33"); gr.addColorStop(1, "#241a12");
+        g.fillStyle = gr; g.fillRect(0, 0, n, n);
+        const s = g.createRadialGradient(n * 0.72, n * 0.3, 1, n * 0.72, n * 0.3, 15);
+        s.addColorStop(0, "rgba(255,244,214,1)"); s.addColorStop(1, "rgba(255,244,214,0)");
+        g.fillStyle = s; g.fillRect(0, 0, n, n);
+      });
+      envSrc.mapping = THREE.EquirectangularReflectionMapping;
+      const envRT = pmrem.fromEquirectangular(envSrc);
+      scene.environment = envRT.texture;
+      envSrc.dispose(); pmrem.dispose();
+    } catch (e) { /* PMREM 미지원 환경에서는 조명만으로 진행 */ }
+  }
+
+  // ---------- 그림자 없는 역광(림 라이트): 어두운 실루엣을 바닥에서 분리 ----------
+  const rimLight = new THREE.DirectionalLight(0xffb37a, 1.15);
+  rimLight.position.set(-10, 14, -16); rimLight.castShadow = false;
+  scene.add(rimLight);
+
   // ---------- 경기장 ----------
   const floorTex = canvasTex(1024, (g, n) => {
     const h = n / 2;
@@ -44,7 +70,11 @@
     }
     g.restore();
   });
-  put(scene, new THREE.CircleGeometry(R, 72), new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, depthWrite: false }), 0, 0.012, 0).rotation.x = -Math.PI / 2;
+  // 바닥 중복 정리: game.js 원본 바닥 실린더에 고해상도 텍스처를 입히고 덧대기 원판은 만들지 않는다
+  if (IA.floorMesh && IA.floorMesh.material) {
+    IA.floorMesh.material.map = floorTex;
+    IA.floorMesh.material.needsUpdate = true;
+  }
 
   scene.background = canvasTex(256, (g, n) => {
     const gr = g.createLinearGradient(0, 0, 0, n);
@@ -113,6 +143,7 @@
     const aura = glow(team, 3.2, 0.16); aura.position.y = 1.3; m.root.add(aura);
     m.gfx = { bladeGlow };
   }
+  IA.gfxDecorate = decorate; // 상점 3D 미리보기에서도 같은 장식을 쓴다
 
   // ---------- 보스 ----------
   function decorateBoss(m) {
