@@ -1,5 +1,5 @@
 // 보스 레이드 (솔로). server.js 에서 require('./boss')(ctx) 로 불러온다.
-module.exports=function({DT,ARENA_RADIUS,PLAYER_RADIUS,createFighter,io,BOSS_DROPS}){
+module.exports=function({DT,ARENA_RADIUS,PLAYER_RADIUS,createFighter,io,BOSS_DROPS,getRaidBonus}){
   const R=46, MAXHP=600, GROGGY_PARRIES=3, GROGGY_TIME=4;
   const PAT={
     slam:{tele:0.9,recover:0.9,damage:30,range:175,arc:1.5,parry:true},
@@ -11,6 +11,8 @@ module.exports=function({DT,ARENA_RADIUS,PLAYER_RADIUS,createFighter,io,BOSS_DRO
   const create=(code)=>{const b=createFighter('BOSS_'+code,'강철 거수',155,Math.PI,'#f97316',true,{},'knight');b.isBoss=true;return b;};
   const reset=(b)=>{b.maxHp=MAXHP;b.hp=MAXHP;b.stamina=100;b.ai={mode:'idle',t:1.2,pat:null,parries:0,phase:1,hit:false,last:null};};
   function damagePlayer(room,b,p,dmg){
+    const rb=getRaidBonus?getRaidBonus(room,p):null;
+    if(rb&&rb.defReduce)dmg=Math.max(1,Math.round(dmg*(1-rb.defReduce)));
     p.hp=Math.max(0,p.hp-dmg);const a=Math.atan2(p.y-b.y,p.x-b.x);p.vx=Math.cos(a)*480;p.vy=Math.sin(a)*480;room.hitstop=0.09;
     if(p.hp<=0){p.state='dead';b.wins=3;room.winnerName=b.name;room.phase='match_over';room.phaseTimer=4;emit(room,{type:'ko',winnerId:b.id,loserId:p.id,x:p.x,y:p.y,damage:dmg});return;}
     p.state='stun';p.stateElapsed=0;p.stateTimer=0.45;p.attackKey=null;p.parryActive=false;p.queuedAction=null;

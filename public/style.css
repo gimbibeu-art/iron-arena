@@ -89,3 +89,46 @@ input:focus { border-color:#fbbf24; }
 /* 가로 화면: 첫 화면과 상점을 위아래로 스크롤 */
 .overlay{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;align-items:flex-start;}
 .overlay>.card{margin:auto;}
+
+/* === gfx·gear·raid 업그레이드 === */
+/* 로비 레이드 성장 패널 */
+.raid-panel{font-size:11px;background:rgba(12,10,8,.62);border:1px solid rgba(234,88,12,.4);border-radius:10px;padding:8px 10px;margin-bottom:8px;text-align:left;color:#e7e0d2;}
+.rp-line{display:flex;align-items:center;gap:8px;}
+.rp-lv{font-weight:900;color:#fdba74;font-size:12px;white-space:nowrap;}
+.rp-xp{flex:1;height:9px;border-radius:5px;background:rgba(10,8,6,.85);border:1px solid rgba(251,146,60,.45);overflow:hidden;}
+.rp-xp div{height:100%;background:linear-gradient(90deg,#ea580c,#fbbf24);transition:width .2s ease;}
+.rp-xptxt{font-size:10px;color:#fdba74;white-space:nowrap;}
+.rp-stats{margin-top:5px;color:#d6cfc2;}
+.rp-sp{margin-top:5px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;color:#fde68a;font-weight:800;}
+.sp-btn{padding:3px 8px;border-radius:7px;border:1px solid rgba(251,191,36,.5);background:linear-gradient(180deg,#3f2d14,#241a0c);color:#fde68a;font-size:11px;font-weight:900;cursor:pointer;}
+.sp-btn:disabled{opacity:.4;cursor:not-allowed;}
+.sp-btn:active{transform:scale(.95);}
+/* 저장·백업 행 */
+.save-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;}
+.btn.mini{padding:8px 6px;font-size:12px;border-radius:10px;background:linear-gradient(180deg,#334155,#1e293b);}
+#backupText{width:100%;font-size:10px;color:#fef3c7;background:rgba(10,8,6,.9);border:1px solid rgba(251,191,36,.3);border-radius:10px;padding:8px;user-select:text;resize:vertical;}
+/* 상점: 아이콘 + 3D 미리보기 + 스탯 비교 */
+.shop-preview{height:172px;border-radius:14px;border:1px solid rgba(251,191,36,.3);background:radial-gradient(circle at 50% 30%,rgba(120,53,15,.35),rgba(16,13,10,.95));overflow:hidden;position:relative;}
+.shop-preview canvas{display:block;width:100% !important;height:100% !important;}
+.shop-diff{font-size:11px;color:#cbbba0;background:rgba(12,10,8,.6);border:1px solid rgba(251,191,36,.18);border-radius:10px;padding:7px 10px;margin:8px 0;min-height:30px;line-height:1.5;}
+.shop-diff b{color:#fef3c7;}
+.diff-title{color:#fdba74;font-weight:800;}
+.shop-item{align-items:stretch;}
+.si-ico{width:44px;height:44px;flex-shrink:0;image-rendering:pixelated;align-self:center;background:rgba(255,235,190,.06);border:1px solid rgba(255,235,190,.14);border-radius:9px;padding:3px;}
+.si-info{flex:1;min-width:0;}
+.si-diff{margin-top:3px;display:flex;gap:4px;flex-wrap:wrap;}
+.chip{display:inline-block;padding:1px 6px;border-radius:6px;font-size:10px;font-weight:800;border:1px solid;}
+.chip.up{color:#86efac;border-color:rgba(134,239,172,.4);background:rgba(20,83,45,.35);}
+.chip.down{color:#fca5a5;border-color:rgba(252,165,165,.4);background:rgba(127,29,29,.3);}
+.chip.dim{color:#a89f91;border-color:rgba(168,159,145,.35);background:rgba(30,25,20,.5);}
+.si-actions{display:flex;flex-direction:column;gap:4px;justify-content:center;flex-shrink:0;}
+.si-btn.preview{background:#1e293b;color:#93c5fd;border:1px solid rgba(147,197,253,.35);}
+/* 레이드 HUD */
+.raid-hud{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 78px);left:12px;z-index:6;font-size:11px;font-weight:800;color:#fdba74;background:linear-gradient(180deg,rgba(45,38,32,.9),rgba(20,17,14,.92));border:1px solid rgba(234,88,12,.5);border-radius:10px;padding:7px 10px;pointer-events:none;text-shadow:0 1px 3px #000;}
+.rh-line{display:flex;align-items:center;gap:7px;}
+.rh-lv{color:#fde68a;font-size:12px;font-weight:900;}
+.rh-xp{width:96px;height:8px;border-radius:5px;background:rgba(10,8,6,.85);border:1px solid rgba(251,146,60,.5);overflow:hidden;}
+.rh-xp div{height:100%;background:linear-gradient(90deg,#ea580c,#fbbf24);transition:width .2s ease;}
+.rh-xptxt{font-size:10px;color:#fdba74;}
+.rh-stats{margin-top:3px;color:#d6cfc2;font-weight:700;}
+@media (max-width:420px){.si-ico{width:36px;height:36px;}.si-actions{gap:3px;}.si-btn{padding:5px 8px;font-size:11px;}}
