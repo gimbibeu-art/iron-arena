@@ -1,0 +1,22 @@
+{
+  "name": "철의 투기장 · Iron Arena",
+  "short_name": "철의 투기장",
+  "description": "100% 실력 1:1 실시간 검투 PvP(무기 스타일 3종) · 솔로 보스 레이드",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "id": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0c0a08",
+  "theme_color": "#1b1612",
+  "categories": ["games", "action"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
