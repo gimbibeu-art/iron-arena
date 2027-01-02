@@ -140,3 +140,75 @@ input:focus { border-color:#fbbf24; }
 .rh-xptxt{font-size:10px;color:#fdba74;}
 .rh-stats{margin-top:3px;color:#d6cfc2;font-weight:700;}
 @media (max-width:420px){.si-ico{width:36px;height:36px;}.si-actions{gap:3px;}.si-btn{padding:5px 8px;font-size:11px;}}
+
+/* === PR #5: 음소거 토글 · 보스 선택 · 폰 터치 버튼/카메라 손맛 === */
+html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;}
+input,textarea{user-select:text;-webkit-user-select:text;touch-action:auto;}
+.mute-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(251,191,36,.45);background:linear-gradient(180deg,rgba(45,38,32,.94),rgba(20,17,14,.94));color:#fde68a;font-size:17px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,235,190,.16);}
+.mute-btn:active{transform:scale(.94);}
+.mute-btn.muted{opacity:.78;border-color:rgba(255,255,255,.28);color:#cbd5e1;filter:grayscale(.35);}
+.lobby-top-r{display:flex;align-items:center;gap:6px;}
+.game-mute{position:fixed;right:12px;top:calc(max(12px,env(safe-area-inset-top)) + 58px);z-index:9;}
+/* 보스 선택 (레이드 전용) */
+.boss-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px;font-size:12px;font-weight:900;color:#fdba74;margin:2px 0 6px;text-align:left;}
+.boss-head span{font-size:10px;font-weight:600;color:#a89f91;}
+.boss-select{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 10px;}
+.boss-btn{display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:8px 10px;border-radius:11px;border:1.5px solid rgba(255,235,190,.18);background:rgba(14,12,10,.84);color:#d6cfc2;text-align:left;cursor:pointer;font-family:inherit;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease;min-height:44px;touch-action:manipulation;}
+.boss-btn b{font-size:12.5px;font-weight:900;color:#fef3c7;line-height:1.2;}
+.boss-btn small{font-size:10px;color:#a89f91;font-weight:600;line-height:1.25;}
+.boss-btn:active{transform:scale(.97);}
+.boss-btn.on{border-color:#fb923c;background:linear-gradient(180deg,rgba(124,45,18,.62),rgba(40,26,12,.94));box-shadow:0 0 12px rgba(251,146,60,.3);}
+.boss-btn.on small{color:#fdba74;}
+/* HUD 이름 긴 보스명 말줄임 */
+.fighter-hud .meta>span:not(.pips){min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fighter-hud .meta .pips{flex-shrink:0;}
+/* 터치 컨트롤: 크기·간격·히트영역 확장·투명도(가독성) 개선, backdrop-filter 제거로 GPU 부담 감소 */
+.touch-controls{padding:14px 14px calc(16px + env(safe-area-inset-bottom));gap:8px;pointer-events:none;touch-action:none;}
+.joy-base{width:136px;height:136px;backdrop-filter:none;background:radial-gradient(circle at 50% 42%,rgba(64,57,50,.86),rgba(16,13,10,.94) 72%);border-width:2.5px;touch-action:none;}
+.joy-base::after{content:"";position:absolute;inset:-14px;border-radius:50%;}
+.joy-base.active{border-color:#fde68a;box-shadow:0 0 0 4px rgba(251,191,36,.22),0 10px 28px rgba(0,0,0,.76),inset 0 4px 12px rgba(0,0,0,.76);}
+.joy-knob{width:60px;height:60px;left:35px;top:35px;}
+.action-pad{width:172px;height:176px;touch-action:none;}
+.act-btn{backdrop-filter:none;opacity:.94;font-family:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;}
+.act-btn::after{content:"";position:absolute;inset:-9px;border-radius:50%;}
+.act-btn .lbl{font-size:11.5px;letter-spacing:-.2px;}
+.act-btn.light{right:0;bottom:4px;width:82px;height:82px;}
+.act-btn.heavy{right:88px;bottom:64px;width:74px;height:74px;}
+.act-btn.dodge{right:92px;bottom:-2px;width:66px;height:66px;}
+.act-btn.parry{right:4px;bottom:96px;width:70px;height:70px;}
+.act-btn.pressed,.act-btn:active{transform:translateY(3px) scale(.92);filter:brightness(1.38);opacity:1;border-color:#fff;}
+@media (max-width:400px){
+  .touch-controls{padding:12px 10px calc(14px + env(safe-area-inset-bottom));}
+  .joy-base{width:124px;height:124px;}
+  .joy-knob{width:54px;height:54px;left:32px;top:32px;}
+  .action-pad{width:160px;height:170px;}
+  .act-btn.light{right:0;bottom:2px;width:78px;height:78px;}
+  .act-btn.heavy{right:84px;bottom:62px;width:72px;height:72px;}
+  .act-btn.dodge{right:86px;bottom:-4px;width:64px;height:64px;}
+  .act-btn.parry{right:2px;bottom:96px;width:66px;height:66px;}
+  .act-btn .ico{font-size:17px;}
+  .act-btn .lbl{font-size:10.5px;}
+  .game-mute{width:34px;height:34px;font-size:15px;}
+}
+@media (max-height:480px){
+  /* 가로 화면: 버튼을 더 낮고 넓게 배치해 시야 확보 */
+  .touch-controls{padding:8px 16px calc(10px + env(safe-area-inset-bottom));}
+  .joy-base{width:112px;height:112px;}
+  .joy-knob{width:48px;height:48px;left:29px;top:29px;}
+  .action-pad{width:156px;height:138px;}
+  .act-btn.light{width:70px;height:70px;bottom:2px;}
+  .act-btn.heavy{right:74px;bottom:48px;width:62px;height:62px;}
+  .act-btn.dodge{right:78px;bottom:-4px;width:56px;height:56px;}
+  .act-btn.parry{right:2px;bottom:74px;width:58px;height:58px;}
+  .raid-hud{top:calc(max(12px,env(safe-area-inset-top)) + 62px);padding:5px 8px;}
+  .game-mute{top:calc(max(12px,env(safe-area-inset-top)) + 50px);}
+}
+
+/* === PR #5: 보스 페이즈 2 화면 분위기(경량 CSS 비네트 — 캔버스 연산 0) === */
+#gameWrap::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .9s ease;background:radial-gradient(ellipse at 50% 48%,rgba(255,80,30,0) 36%,rgba(150,20,8,.5) 100%);}
+#gameWrap[data-atmo="golem"]::after{opacity:1;background:radial-gradient(ellipse at 50% 48%,rgba(255,70,40,.04) 32%,rgba(140,12,10,.58) 100%);}
+#gameWrap[data-atmo="warden"]::after{opacity:1;background:radial-gradient(ellipse at 50% 48%,rgba(255,130,60,.05) 32%,rgba(128,44,12,.54) 100%);}
+
+/* PR #5: 좁은 화면에서 배너 문구가 화면 밖으로 잘리지 않게 */
+@media (max-width:520px){.banner{font-size:clamp(20px,6.2vw,34px);white-space:normal;max-width:92vw;text-align:center;line-height:1.2;}}
+@media (max-height:480px){.banner{font-size:clamp(18px,4.2vw,30px);white-space:normal;max-width:92vw;text-align:center;line-height:1.15;}}
